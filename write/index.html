@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071630">
+<meta name="robots" content="noindex,nofollow">
+<title>크리스마스 편지 쓰기</title>
+<style>
+@font-face{font-family:Roman;src:url(../roman.woff2) format("woff2")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff4de;--gold:#f3cf8a;--line:#cec6b333;--sans:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+body{margin:0;background:#040e22;color:var(--cream);font:15px/1.6 var(--sans);word-break:keep-all;-webkit-text-size-adjust:100%}
+main{display:grid;grid-template-columns:clamp(365px,32vw,510px) 1fr;min-height:100vh;min-height:100dvh}
+.formwrap{border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(20px,4vh,64px) clamp(26px,3vw,56px);background:radial-gradient(ellipse at 15% 0%,#172d4e99,transparent 58%),#0c1b33;isolation:isolate}
+h1,p,figure{margin:0}
+h1{font-weight:600;letter-spacing:-.043em;font-size:clamp(24px,2vw,33px);margin:10px 0 0;line-height:1.45}
+form{width:100%;max-width:425px}
+.heading{display:flex;align-items:center;gap:12px;color:var(--gold);letter-spacing:.24em;text-transform:uppercase;font:13px/1.5 Roman,serif;letter-spacing:.22em}
+.heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#e0ba72a6,transparent)}
+.heading svg{width:28px;height:28px}
+.flex{display:flex;gap:14px}
+.fields{margin:clamp(20px,3.65vh,40px) 0 17px}
+label{font-size:14px;display:block;flex:1;min-width:0;letter-spacing:-.015em;font-weight:600}
+button,input,textarea{font:inherit;outline-offset:3px;-webkit-tap-highlight-color:transparent}
+input,textarea{background:rgba(2,11,28,.51);color:#f8f5ef;display:block;width:100%;border:1px solid #94aed04d;border-radius:10px;transition:border-color .25s,box-shadow .25s;font-size:15px;font-weight:400;line-height:1.6}
+input{height:45px;padding:9px 13px;margin-top:7px}
+textarea{height:clamp(220px,32vh,390px);min-height:140px;max-height:65vh;line-height:1.76;resize:vertical;padding:14px 16px;margin-top:7px;scrollbar-width:thin;scrollbar-color:#7c8fab6b transparent}
+input:focus,textarea:focus{outline:0;border-color:#dfb76e;box-shadow:0 0 0 3px #dfb76e1f}
+::placeholder{color:#96a6ba}
+.above{display:flex;align-items:baseline;justify-content:space-between}
+.count{color:#9aabc2;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
+button{cursor:pointer;border:0;color:inherit;background:transparent;transition:background-color .18s,box-shadow .16s}
+button:active{scale:.98}button:focus-visible{outline:2px solid var(--gold)}
+.actions{display:flex;gap:9px;margin-top:23px}
+#copy{height:54px;border-radius:100px;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:600;font-size:16px;flex:1;color:#fff2d7;background:linear-gradient(#cc2c34,#a01023);border:1px solid #edc17c;box-shadow:inset 0 0 0 3px #a41620,inset 0 0 0 4px #efbb715c,0 8px 24px #0003}
+#copy:hover{box-shadow:inset 0 0 0 3px #a41620,inset 0 0 0 4px #efbb715c,0 0 24px #d6a44442}
+#save,#check{color:#ffdc9a;text-decoration:underline;text-underline-offset:4px;font-size:14px;display:block;margin:12px auto 0}
+#address{font-size:14px;direction:ltr}
+svg{width:20px;height:20px;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.guide{color:#beccdf;font-size:13px;line-height:1.7;text-align:center;margin-top:14px;letter-spacing:-.016em}
+#feedback{color:#ffdb98;font-size:13px;text-align:center;margin-top:11px}
+#feedback:empty{display:none}
+#screen{background:radial-gradient(ellipse at top,#102543aa,transparent 72%),#050f21;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;height:100dvh;padding:0 clamp(18px,2.55vw,54px) clamp(24px,3vw,58px);min-width:0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:clamp(78px,10.5vh,113px)}
+nav span{color:#edd9af;font-size:14px;display:inline-flex;align-items:center;gap:10px}
+nav svg{width:18px;height:18px}
+nav .tabs{display:flex;gap:3px;padding:4px;background:#0309187a;border:1px solid #cfe3ff26;border-radius:100px}
+nav button,.toggle{font-size:13px;font-weight:500;border-radius:100px;padding:8px clamp(11px,1.32vw,24px);color:#b1c3db}
+nav button:hover{color:white}
+nav button[aria-pressed=true]{background:#203960;color:#fff1d7;box-shadow:inset 0 0 0 1px #9aaed730}
+figure{flex:1;position:relative;overflow:hidden;border-radius:20px;box-shadow:0 20px 50px #01091b4d,0 0 0 1px #b7c7e22b}
+iframe{width:100%;height:100%;border:0;display:block;position:absolute;inset:0}
+.toggle{display:none}
+[hidden]{display:none!important}
+@media(max-width:845px){
+ main{display:block}.formwrap{min-height:100vh;min-height:100dvh;padding:calc(28px + env(safe-area-inset-top)) 6% calc(24px + env(safe-area-inset-bottom));border-right:0}
+ form{max-width:530px}
+ #screen{display:none;padding:env(safe-area-inset-top) 0 0;position:fixed;inset:0;z-index:1}
+ body.show #screen{display:flex}
+ body.show{overflow:hidden}
+ nav{padding:0 4%;min-height:66px}
+ figure{border-radius:0}
+ nav span{display:none}
+ .toggle{display:flex;align-items:center;justify-content:center;border:1px solid #d1c3a383;gap:6px;padding:0 16px;font-size:14px;color:var(--cream)}
+ #hide{border-color:transparent;padding:7px}
+ .toggle svg{width:18px}
+ input,textarea{font-size:16px}
+ .guide{font-size:13px}
+ .fields{margin-top:25px}
+ textarea{height:clamp(220px,36vh,385px)}
+}
+@media(max-width:360px){.toggle{padding:0 12px}nav button{padding:7px 10px}.heading{font-size:11px}#save{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="formwrap">
+    <form id="composer">
+      <div class="heading" lang="en">
+        <svg viewBox="0 0 32 32" aria-hidden="true" stroke-width="1.2"><g id="arm"><path d="M16 1v30M12 4l4 4 4-4M12 28l4-4 4 4"/></g><use href="#arm" transform="rotate(60 16 16)"/><use href="#arm" transform="rotate(-60 16 16)"/><path d="M16 11 20.4 13.5V18.5L16 21 11.6 18.5V13.5Z"/></svg>
+        Christmas Post
+      </div>
+      <h1>크리스마스 편지 쓰기</h1>
+      <div class="fields flex">
+        <label>받는 사람<input name="to" type="text" placeholder="소중한 너" maxlength="12" autocomplete="off"></label>
+        <label>보내는 사람<input name="from" type="text" placeholder="너의 산타" maxlength="12" autocomplete="off"></label>
+      </div>
+      <label for="bodyText" class="above">편지 내용<span class="count"><span id="counter"></span> / 350</span></label>
+      <textarea id="bodyText" name="text" maxlength="350" required placeholder="전하고 싶은 마음을 적어 보세요." spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="show" class="toggle" type="button">미리보기</button>
+        <button id="copy" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>카톡 링크 복사</button>
+      </div>
+      <p class="guide">편지를 수정하면 새 링크가 만들어져요.<br>링크를 가진 사람은 누구나 편지를 읽을 수 있어요.</p>
+      <p role="status" id="feedback"></p>
+      <input id="address" readonly hidden aria-label="복사할 선물 링크" autocomplete="off">
+      <a id="check" hidden target="_blank" rel="noopener noreferrer" style="text-align:center">보낼 선물 열어보기</a>
+      
+    </form>
+  </div>
+  <section id="screen" aria-label="선물 미리보기">
+    <nav>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12Q12-3 22.2 12 12 27 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>미리보기</span>
+      <button type="button" id="hide" class="toggle"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>편집</button>
+      <div class="tabs">
+        <button data-page="intro" aria-pressed="false">첫 화면</button>
+        <button data-page="letter" aria-pressed="true">편지</button>
+        <button data-page="play" aria-pressed="false">직접 열기</button>
+      </div>
+    </nav>
+    <figure><iframe id="sample" title="선물 미리보기"></iframe></figure>
+  </section>
+</main>
+<script>
+'use strict';
+const template="\u003c!doctype html\u003e\n\u003chtml lang=\"ko\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"\u003e\n\u003cmeta name=\"theme-color\" content=\"#071531\"\u003e\n\u003cmeta name=\"robots\" content=\"noindex, nofollow\"\u003e\n\u003cmeta name=\"description\" content=\"눈 내리는 밤에 도착한 크리스마스 선물. 상자를 열어 봐!\"\u003e\n\u003cmeta property=\"og:type\" content=\"website\"\u003e\n\u003cmeta property=\"og:title\" content=\"Merry Christmas 🎁\"\u003e\n\u003cmeta property=\"og:description\" content=\"크리스마스 선물이 도착했어. 소리를 켜고 열어 봐!\"\u003e\n\u003cmeta property=\"og:image\" content=\"https://baegopayolo.github.io/winter-post/preview.jpg\"\u003e\n\u003cmeta property=\"og:image:width\" content=\"1200\"\u003e\n\u003cmeta property=\"og:image:height\" content=\"630\"\u003e\n\u003cmeta property=\"og:image:type\" content=\"image/jpeg\"\u003e\n\u003cmeta property=\"og:url\" content=\"https://baegopayolo.github.io/winter-post/\"\u003e\n\u003clink rel=\"preload\" href=\"../gift.webp\" as=\"image\" fetchpriority=\"high\"\u003e\n\u003clink rel=\"preload\" href=\"../script.woff2\" as=\"font\" type=\"font/woff2\" crossorigin\u003e\n\u003ctitle\u003eMerry Christmas\u003c/title\u003e\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='12' y='36' width='76' height='58' rx='5' fill='%23bc172e'/%3E%3Cpath d='M50 94V35C8-20 0 36 50 36S92-18 50 35M6 47H94' fill='none' stroke='%23ffd578' stroke-width='10'/%3E%3C/svg%3E\"\u003e\n\u003cstyle\u003e@font-face{font-family:Script;font-style:normal;font-weight:400;font-display:swap;src:url(\"../script.woff2\") format(\"woff2\")}\n@font-face{font-family:Roman;font-style:normal;font-weight:400;font-display:swap;src:url(\"../roman.woff2\") format(\"woff2\")}\n@font-face{font-family:Gowun;font-style:normal;font-weight:400;font-display:swap;src:url(\"../gowun.woff2\") format(\"woff2\")}\n@font-face{font-family:Letter;font-style:normal;font-weight:400;font-display:swap;src:url(\"../letter.woff2\") format(\"woff2\")}\n*{box-sizing:border-box}\n:root{color-scheme:dark;--cream:#ffedc2;--sans:\"Apple SD Gothic Neo\",\"Malgun Gothic\",\"맑은 고딕\",system-ui,sans-serif;--serif:Letter,Gowun,\"AppleMyungjo\",\"Batang\",serif;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}\nbody,html{margin:0;width:100%;height:100%;overflow:hidden;background:#03132a}\nbody{font-family:var(--sans);color:#fff6df;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}\nh1,h2,p{margin:0;font-weight:400}\nbutton{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;outline-offset:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap}\nbutton:focus-visible,.writing:focus-visible{outline:2px solid ivory}\nbutton:active{scale:.96}\nbutton svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}\n[hidden]{display:none!important}\nimg,svg,canvas{display:block;pointer-events:none;-webkit-user-drag:none}\n.sr,.defs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}\n#stage{position:relative;width:100%;height:100%;isolation:isolate;overflow:hidden;--vh:1vh;--vw:1vw;--gift:min(37.6vh,42vw);--box-y:55.7%;--foot:85.2%;--size:clamp(40px,5.4vh,48px);--btn:clamp(50px,7.2vh,70px);--side:clamp(20px,2.5vw,58px)}\n#scenery,.land,.land img,.night,#sky,#magic,#intro,#village,#flash,#letter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n#scenery{overflow:hidden;z-index:0}\n.land{display:block;inset:auto;will-change:transform;transform-origin:50% 56%}\n.land img{height:100%;width:100%;max-width:none}\n#plaza{opacity:0}\n.night{background:linear-gradient(to bottom,rgba(0,6,24,.16),transparent 23%,transparent 60%,rgba(0,21,53,.06) 68%,rgba(4,16,44,.42) 100%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,7,25,.21) 98%)}\n#stage:not([data-scene=intro]):not([data-scene=opening]) .night{background:linear-gradient(180deg,#00092140,transparent 38%,transparent 75%,#06122d85)}\n#sky{z-index:1}#intro{z-index:2}#magic{z-index:3}#village{z-index:4}\n#flash{z-index:5;background:radial-gradient(ellipse farthest-corner at 50% 51%,white 0%,#fffbe0 25%,#ffe9b6 75%,#ffce79);opacity:0}\n#stage button:not([hidden]){pointer-events:auto}\n#stage [inert] button{pointer-events:none!important}\n.controls{z-index:10;position:absolute;top:calc(var(--safe-top) + clamp(18px,3.8vh,44px));right:max(var(--side),env(safe-area-inset-right));display:flex;gap:12px;align-items:center;transition:opacity .4s}\n.round{height:var(--size);width:var(--size);border:1px solid #ffe3a583;color:var(--cream);display:grid;place-items:center;position:relative;border-radius:50%;background:#05153368;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 13px #88a5dc16,0 3px 10px #01081322;transition:background .3s,box-shadow .3s,transform .3s,border-color .3s}\n.round svg{width:50%;height:50%;stroke-width:1.65}\n.round .note{width:46%;height:46%}\n.equalizer{height:42%;display:none;gap:2.5px;align-items:center}\n.equalizer i{width:2px;background:#ffe0a0;height:100%;border-radius:3px;animation:music .55s ease-in-out infinite alternate;transform-origin:center}\n.equalizer i:first-child{height:53%;animation-delay:-.35s}\n.equalizer i:nth-child(2){height:91%;animation-delay:-.1s}\n.equalizer i:nth-child(3){height:86%;animation-delay:-.42s}\n.equalizer i:nth-child(4){animation-delay:-.25s}\n.equalizer i:last-child{height:66%;animation-delay:-.59s}\n#sound[aria-pressed=true] .equalizer{display:flex}\n#sound[aria-pressed=true] .note{display:none}\n@keyframes music{to{transform:scaleY(.31)}}\n.headline,.verse{position:absolute;text-align:center;left:0;right:0;display:flex;flex-direction:column;align-items:center}\n.headline{inset:0;animation:appear 1.15s ease-out backwards}\n.date{position:absolute;top:9.5%;transform:translateY(-50%);font:400 clamp(12px,1.7vh,21px)/1 Roman,Georgia,serif;display:flex;gap:1.4em;text-transform:uppercase;align-items:center;justify-content:center;color:#ffe4ac;letter-spacing:.38em;text-shadow:0 0 12px #ffb25a70}\n.date span{padding-left:.38em}\n.date i{display:block;position:relative;width:clamp(50px,7vw,148px);height:1px;background:linear-gradient(90deg,transparent,#edbd6b 80%,#ffdf98)}\n.date i:before,.date i:after{content:\"\";position:absolute;right:-.18em;top:50%;transform:translateY(-50%);width:.75em;height:1em;clip-path:polygon(50% 0,61% 37%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 37%);background:#ffe1a2}\n.date i:after{right:1.03em;width:.36em;height:.53em}\n.date i:last-child{transform:rotate(180deg)}\n.gold{font-family:Script,\"Brush Script MT\",cursive;font-weight:400;color:#ffe5ae;line-height:1;white-space:nowrap;overflow:visible;filter:drop-shadow(0 2px 1px rgba(89,46,5,.28)) drop-shadow(0 0 11px rgba(255,185,71,.32))}\n.gold span{display:inline-block;padding:.23em .21em .25em;margin:-.23em -.21em -.25em}\n@supports (-webkit-background-clip:text){\n .gold span{background-image:linear-gradient(175deg,#eab56b 12%,#fff7d9 31%,#ffe2a5 47%,#f3ba69 61%,#ffe4b1 74%,#fff5d1 93%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}\n}\nh1{position:absolute;top:20%;transform:translateY(-50%);padding-top:.09em;font-size:min(13.8vh,10.55vw);word-spacing:.05em}\n.greeting{font-family:var(--serif);font-size:clamp(16px,2.45vh,32px);letter-spacing:.075em;line-height:1.52;color:#fff6e2;text-shadow:0 1px 8px #00102f,0 0 20px #01112f;word-break:keep-all;text-wrap:balance}\n#boxplace{position:absolute;left:50%;top:var(--box-y);width:var(--gift);height:var(--gift);transform:translate(-50%,-50%);isolation:isolate}\n#shadow{position:absolute;left:-16%;bottom:-10%;width:132%;height:17%;background:radial-gradient(ellipse,rgba(1,11,31,.83) 0%,rgba(2,14,47,.51) 32%,rgba(10,25,72,.23) 48%,transparent 70%);transform:rotate(1deg);filter:blur(3px)}\n.gift-halo{position:absolute;inset:-26%;background:radial-gradient(ellipse closest-side at 50% 57%,#ffd67e9e,#ffb63f53 48%,#ffb55213 74%,transparent 99%);mix-blend-mode:screen;animation:glow 3s ease-in-out infinite alternate}\n#present{position:absolute;inset:0;width:100%;height:100%;border-radius:22%;perspective:1100px}\n#floating{display:block;width:100%;height:100%;transform-origin:50% 80%;will-change:transform;pointer-events:none}\n#box{width:100%;height:100%;stroke:none;overflow:visible;transform:scale(1);transition:transform .55s cubic-bezier(.19,1.4,.53,1);filter:drop-shadow(1px 12px 10px #19060d66) drop-shadow(0 0 9px #ffcf7660)}\n#box *,#box{pointer-events:none}\n[data-scene=opening] #box{transition:none;filter:none}\n#intro:not([inert]) #present:active #box{transform:scale(.97)}\n.foot{position:absolute;top:var(--foot);left:0;right:0;display:flex;align-items:center;justify-content:center;transform:translateY(-50%);gap:14px}\n#intro .foot{animation:appear .95s ease-out .2s backwards}\n.primary{position:relative;display:inline-flex;justify-content:center;align-items:center;gap:.63em;font:600 clamp(17px,2.32vh,25px)/1 var(--sans);height:var(--btn);min-width:calc(var(--btn)*3.82);padding:0 1.9em;color:#fff0ce;background:linear-gradient(177deg,#d43337 0%,#b91923 43%,#95101f 100%);border-radius:999px;text-shadow:0 2px 2px #5202068c;letter-spacing:.016em;border:1.5px solid #ffe3a2;box-shadow:0 0 0 1px #9a5f24,0 5px 19px #06112785,0 0 30px #ffc26440,inset 0 1px 8px #ffb55a78,inset 0 -4px 8px #710a15ad;transition:transform .32s,box-shadow .32s;isolation:isolate;overflow:hidden}\n.primary:after{content:\"\";position:absolute;inset:3px;border:1px solid #ffcb7291;border-radius:inherit;pointer-events:none}\n.primary:before{content:\"\";position:absolute;inset:-70% auto -70% 0;width:37%;background:linear-gradient(95deg,transparent,#fff1bd45,transparent);transform:translateX(-200%) skewX(-18deg);animation:sheen 5.6s ease infinite;z-index:-1}\n.primary svg{stroke-width:1.65;width:1.23em;height:1.23em;color:#ffe2a0}\n@keyframes sheen{0%,59%{transform:translateX(-180%) skewX(-18deg)}83%,100%{transform:translateX(360%) skewX(-18deg)}}\n@keyframes glow{from{opacity:.57}to{opacity:1}}\n@keyframes appear{from{opacity:0}to{opacity:1}}\n@keyframes rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}\n.verse{top:4.6%;gap:1.1vh;animation:rise .95s .1s both}\n.verse .gold{font-size:min(11.6vh,12vw);line-height:1.12;word-spacing:.09em}\n.verse .greeting{font-size:clamp(16px,2.44vh,32px);letter-spacing:.04em;max-width:85vw}\n#village .foot{--foot:89.5%;animation:rise .7s .35s both}\n#village #end,#village #towish{--foot:91%}\n[data-scene=wish] .verse .greeting{font-size:clamp(15px,2.2vh,30px)}\n#northstar{display:grid;position:absolute;place-items:center;transform:translate(-50%,-50%);border-radius:50%;width:clamp(66px,11.6vmin,148px);aspect-ratio:1}\n#northstar b,#northstar i{position:absolute;border-radius:50%;inset:10%;animation:pulse 2.2s linear infinite;border:1px solid #fff9c7;box-shadow:0 0 12px #ffc157,inset 0 0 12px #ffd576}\n#northstar i:last-child{animation-delay:-1.1s}\n#northstar b{inset:-50%;animation:glow .95s infinite alternate ease-in-out;background:radial-gradient(circle closest-side,#fff8cba6,#ffc24338 32%,transparent 81%);border:0;box-shadow:none}\n@keyframes pulse{0%{transform:scale(.48);opacity:.95}100%{transform:scale(1.42);opacity:0}}\n.soft{height:clamp(42px,6vh,64px);padding:0 1.45em;display:flex;justify-content:center;align-items:center;gap:.58em;font-size:clamp(14px,1.9vh,22px);font-weight:500;background:#061734b8;color:#fff1ce;border:1px solid #ffe7b09a;border-radius:100px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);transition:transform .3s,background .3s}\n.soft svg{width:1.22em;height:1.22em;color:#ffe3a0}\n#letter{z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,34px);background:radial-gradient(ellipse at center,#07112746,#020c21b5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:appear .55s both;pointer-events:auto;padding:calc(var(--safe-top) + 12px) 0 calc(var(--safe-bottom) + 12px)}\n#sheet{position:relative;width:min(61vh,86vw,650px);aspect-ratio:1122/1402;container-type:inline-size;flex:none;animation:letter .85s cubic-bezier(.18,.86,.21,1) both}\n.paper{position:absolute;inset:0;filter:drop-shadow(0 21px 38px #00071589)}\n#stock{width:100%;height:100%;border-radius:3px}\n.writing{position:absolute;top:13%;bottom:20.5%;left:8.8%;right:8.2%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a57741 transparent;display:flex;flex-direction:column;gap:2.4cqw;justify-content:safe center;color:#452e20;font:400 3.92cqw/1.64 var(--serif);word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;cursor:text;padding:.25em .22em}\n.writing:focus-visible{outline-color:#a97938}\n.writing{font-size:max(14px,3.92cqw)}\n.writing.long{justify-content:flex-start}\n.writing.long:not(.bottom){mask-image:linear-gradient(#000 89%,transparent);-webkit-mask-image:linear-gradient(#000 89%,transparent)}\n.writing.long.bottom{mask-image:linear-gradient(transparent,#000 8%);-webkit-mask-image:linear-gradient(transparent,#000 8%)}\n#more{position:absolute;bottom:14.9%;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:clamp(30px,8cqw,42px);aspect-ratio:1;background:#fff1d2d4;color:#832018;border-radius:50%;border:1px solid #ba8d4b87;box-shadow:0 2px 8px #81623e2e}\n#more svg{width:60%;height:60%}\n.addressee,.sign{display:flex;align-items:baseline;gap:2.1cqw;color:#80191a;font-size:4.5cqw;line-height:1.32}\n.addressee i,.sign i{font:400 6cqw/1 Script,cursive}\n.sign{align-self:flex-end;font-size:3.96cqw}\n#words{white-space:pre-wrap;line-height:1.57}\n#close{position:absolute;top:0;right:calc(var(--size)*-1 - 15px)}\n.letter-actions{display:flex;gap:16px;align-items:center;justify-content:center;animation:rise .62s .31s both}\n#letter .primary{font-size:clamp(16px,2.18vh,23px);height:clamp(48px,6.9vh,68px);min-width:calc(var(--btn)*3.22)}\n#save{--size:clamp(48px,6.9vh,68px);background-color:#101c39b0}\n@keyframes letter{from{opacity:.3;transform:perspective(1100px) translateY(23%) rotateX(24deg) rotateZ(-4deg) scale(.71)}to{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0deg) rotateZ(0) scale(1)}}\n.notice{position:absolute;z-index:15;top:calc(var(--safe-top) + 3%);left:50%;transform:translateX(-50%);padding:12px 20px;background:#0c1732eb;color:#fff2da;box-shadow:0 5px 15px #0003;border:1px solid #ffe6ae80;border-radius:28px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;font-size:14px}\n.notice.on{opacity:1}\n@media(hover:hover){\n .round:hover,.soft:hover{background:#122849c9;transform:translateY(-2px);border-color:#ffe5a6;box-shadow:0 0 16px #ffd88740}\n .primary:hover{transform:translateY(-3px) scale(1.045);box-shadow:0 0 0 1px #d89443,0 6px 21px #06112778,0 0 33px #ffc36373,inset 0 3px 12px #ffab509c}\n #intro:not([inert]) #present:hover #box{transform:scale(1.038)}\n}\n@media(max-aspect-ratio:17/20){\n #stage{--box-y:56%;--gift:min(31.5vh,64vw);--foot:83%;--side:5.4vw;--size:clamp(39px,9.7vw,50px);--btn:clamp(54px,6.95vh,68px)}\n .controls{top:calc(var(--safe-top) + 2.45vh);gap:9px}\n .date{font-size:clamp(11px,2.85vw,16px);top:calc(11.4% + var(--safe-top)*.46);gap:1.25em;letter-spacing:.32em}\n .date i{width:12.8vw}\n h1{font-size:min(19.9vw,10.35vh);top:calc(23.7% + var(--safe-top)*.27);display:flex;align-items:center;flex-direction:column;line-height:.89}\n h1 span:first-child{transform:translateX(-.1em)}\n .primary{font-size:clamp(16px,min(4.35vw,2.3vh),22px)}\n .verse{top:calc(var(--safe-top)*.5 + 12.8%);gap:1.15vh}\n .verse .gold{font-size:min(18vw,10.4vh)}\n .verse .greeting,[data-scene=wish] .verse .greeting{font-size:clamp(15px,min(4.2vw,2.26vh),25px);max-width:77vw;line-height:1.72}\n [data-scene=wish] .verse .gold{font-size:min(12.4vw,9.6vh)}\n [data-scene=end] .verse .gold{font-size:min(11.15vw,9.7vh)}\n #village .foot,#village #end,#village #towish{--foot:86%}\n #sheet{width:min(60vh,91vw)}\n #letter{gap:3.4vh}\n #close{right:1.4%;top:1.4%;--size:9cqw;color:#7c4021;background:#fff4d8db;border-color:#ad7c3b}\n .soft{padding:0 1.15em;font-size:clamp(13px,3.65vw,18px)}\n #end{gap:9px}\n}\n@media(min-aspect-ratio:17/20) and (max-aspect-ratio:6/5){\n h1{font-size:11.6vw}\n #stage{--gift:min(36vh,39vw)}\n #close{top:2%;right:2%;background:#fff9ebc9;color:#79281e;border-color:#ad7c3b}\n}\n@media(min-aspect-ratio:17/20){\n #stage:not([data-scene=intro]):not([data-scene=opening]) .controls{--size:clamp(36px,2.82vw,50px);gap:.65vw;right:max(1.26vw,env(safe-area-inset-right));top:calc(var(--safe-top) + 2.65vh)}\n}\n@media(max-height:620px) and (min-aspect-ratio:17/20){\n #stage{--btn:clamp(38px,9.5vh,53px);--size:36px;--foot:87%}\n .controls{gap:8px;top:12px}.date{font-size:clamp(9px,2.7vh,13px)}.date i{width:7vw}\n h1{top:21%;font-size:min(13.7vh,10.5vw)}\n .primary,#letter .primary{font-size:clamp(13px,3.12vh,17px);height:var(--btn)}\n .verse{top:4%}.verse .greeting,[data-scene=wish] .verse .greeting{font-size:clamp(12px,3.2vh,17px)}\n .soft{height:36px;font-size:13px}\n .letter-actions{gap:11px}\n #save{--size:var(--btn)}\n #village #end,#village #towish{--foot:89%}\n}\n@media(max-height:530px) and (min-aspect-ratio:17/20){\n #letter{flex-direction:row;gap:4vw}#sheet{width:min(73vh,57vw)}\n #close{top:1.25%;right:1.25%;--size:9cqw;color:#7c4021;background:#fff4d8db;border-color:#ad7c3b}\n .letter-actions{flex-direction:column}\n .verse .gold{font-size:10vh}\n .verse .greeting,[data-scene=wish] .verse .greeting{line-height:1.35}\n .verse{gap:.5vh}\n .addressee,.sign{font-size:max(14px,4.5cqw)}\n}\n@media(prefers-reduced-motion:reduce){\n *,*:before,*:after{animation:none!important;transition:none!important}\n}\n\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003csvg class=\"defs\" width=\"0\" height=\"0\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n\u003cdefs\u003e\n\u003csymbol id=\"icon-open\" viewBox=\"0 0 24 24\"\u003e\u003crect x=\"2.5\" y=\"8\" width=\"19\" height=\"4.4\" rx=\"1.2\"/\u003e\u003cpath d=\"M4.4 12.5v7.9q0 1 1 1h13.2q1 0 1-1v-7.9M12 8v13M12 8c-.6-3-2-5.7-4.4-5.7C4.2 2.3 4 7.8 9.5 8zm0 0c.6-3 2-5.7 4.4-5.7 3.4 0 3.6 5.5-1.9 5.7z\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-note\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M9 17.7V5.4L20 3v12.3M9 9l11-2.4\"/\u003e\u003cellipse cx=\"5.95\" cy=\"18.15\" rx=\"3.1\" ry=\"2.5\" transform=\"rotate(-13 6 18)\"/\u003e\u003cellipse cx=\"16.95\" cy=\"15.7\" rx=\"3.1\" ry=\"2.5\" transform=\"rotate(-13 17 16)\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-full\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M8.6 4H4v4.6m11.4-4.6H20v4.6M4 15.4V20h4.6m6.8 0H20v-4.6\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-fit\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M4 8.8h4.8V4M20 8.8h-4.8V4M4 15.2h4.8V20m6.4 0v-4.8H20\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-letter\" viewBox=\"0 0 24 24\"\u003e\u003crect x=\"2\" y=\"4.6\" width=\"20\" height=\"14.8\" rx=\"2.3\"/\u003e\u003cpath d=\"m3 6 7.5 5.9q1.5 1.3 3 0L21 6m-18 12 6.2-6.4m11.8 6.4-6.2-6.4\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-close\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"m5.5 5.5 13 13m0-13-13 13\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-save\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4M12 3v12m-4-4 4 4 4-4\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-again\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M3.6 10a8.5 8.5 0 1 1 .3 5.3M3.5 4.5v5.8h5.8\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"icon-wish\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M10 3Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-10zM19 1.5v6M16 4.5h6M19 17v4m-2-2h4\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"diamond\" viewBox=\"0 0 40 48\"\u003e\u003cpath d=\"M20 0Q22 22 40 24 22 26 20 48 18 26 0 24 18 22 20 0Z\" fill=\"currentColor\" stroke=\"none\"/\u003e\u003c/symbol\u003e\n\u003c/defs\u003e\n\u003c/svg\u003e\n\u003cmain id=\"stage\" data-scene=\"intro\"\u003e\n  \u003cdiv id=\"scenery\" aria-hidden=\"true\"\u003e\n    \u003cpicture id=\"forest\" class=\"land\"\u003e\u003csource media=\"(max-aspect-ratio: 17/20)\" srcset=\"../portrait.webp\"\u003e\u003cimg alt=\"\" src=\"../woods.webp\" fetchpriority=\"high\"\u003e\u003c/picture\u003e\n    \u003cpicture id=\"plaza\" class=\"land\"\u003e\u003csource media=\"(max-aspect-ratio: 17/20)\" srcset=\"../town.webp\"\u003e\u003cimg alt=\"\" src=\"../village.webp\"\u003e\u003c/picture\u003e\n    \u003cdiv class=\"night\"\u003e\u003c/div\u003e\n  \u003c/div\u003e\n  \u003ccanvas aria-hidden=\"true\" id=\"sky\"\u003e\u003c/canvas\u003e\n  \u003csection id=\"intro\" aria-label=\"크리스마스 선물\"\u003e\n    \u003cdiv class=\"headline\"\u003e\n      \u003cdiv class=\"date\"\u003e\u003ci\u003e\u003c/i\u003e\u003cspan\u003eDecember 25\u003c/span\u003e\u003ci\u003e\u003c/i\u003e\u003c/div\u003e\n      \u003ch1 class=\"gold\" lang=\"en\"\u003e\u003cspan\u003eMerry\u003c/span\u003e \u003cspan\u003eChristmas\u003c/span\u003e\u003c/h1\u003e\n    \u003c/div\u003e\n    \u003cdiv id=\"boxplace\"\u003e\n      \u003cdiv id=\"shadow\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"gift-halo\"\u003e\u003c/div\u003e\n      \u003cbutton id=\"present\" aria-label=\"크리스마스 선물 열기\" tabindex=\"-1\"\u003e\n        \u003cspan id=\"floating\"\u003e\n        \u003csvg id=\"box\" viewBox=\"0 0 1254 1254\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"\u003e\n          \u003cdefs\u003e\n            \u003cimage id=\"wrapped\" width=\"1254\" height=\"1254\" href=\"../gift.webp\"/\u003e\n            \u003cclipPath id=\"lidcut\"\u003e\u003cpath d=\"M0 0H1254V392L1210 437 910 708 820 699Q824 711 818 733L782 903Q774 930 748 922L626 896Q602 890 610 860L652 665 260 619Q118 671 73 854Q52 714 116 601L0 589Z\"/\u003e\u003c/clipPath\u003e\n            \u003cclipPath id=\"basecut\"\u003e\u003cpath d=\"M52 597L906 705 1186 455V1254H52Z\"/\u003e\u003c/clipPath\u003e\n            \u003cclipPath id=\"underBow\"\u003e\u003cpath d=\"M66 600L338 628L220 752 131 875 67 884Z\"/\u003e\u003c/clipPath\u003e\n            \u003cclipPath id=\"underTag\"\u003e\u003cpath d=\"M589 666L849 692 795 955 577 906Z\"/\u003e\u003c/clipPath\u003e\n            \u003cradialGradient id=\"within\"\u003e\u003cstop stop-color=\"#fff\"/\u003e\u003cstop offset=\".6\" stop-color=\"#fff8db\"/\u003e\u003cstop offset=\"1\" stop-color=\"#ffc040\"/\u003e\u003c/radialGradient\u003e\n            \u003clinearGradient id=\"rim\" x2=\".02\" y2=\"1\"\u003e\u003cstop stop-color=\"#fff3a6\"/\u003e\u003cstop offset=\"1\" stop-color=\"#ff9b09\" stop-opacity=\"0\"/\u003e\u003c/linearGradient\u003e\n            \u003cfilter id=\"soft-light\" x=\"-30%\" y=\"-40%\" width=\"175%\" height=\"180%\" color-interpolation-filters=\"sRGB\"\u003e\n              \u003cfeGaussianBlur stdDeviation=\"70\"/\u003e\n            \u003c/filter\u003e\n            \u003clinearGradient id=\"rays\" x1=\"0\" x2=\"0\" y1=\"1\" y2=\"0\"\u003e\u003cstop stop-color=\"#fff\"/\u003e\u003cstop offset=\".25\" stop-color=\"#ffeda1\" stop-opacity=\".8\"/\u003e\u003cstop offset=\"1\" stop-color=\"#ffc772\" stop-opacity=\"0\"/\u003e\u003c/linearGradient\u003e\n          \u003c/defs\u003e\n          \u003cuse id=\"whole\" href=\"#wrapped\"/\u003e\n          \u003cg id=\"pieces\" visibility=\"hidden\"\u003e\n            \u003cuse href=\"#wrapped\" clip-path=\"url(#basecut)\"/\u003e\n            \u003cg clip-path=\"url(#underBow)\"\u003e\u003cuse href=\"#wrapped\" transform=\"translate(-7 -252)\"/\u003e\u003c/g\u003e\n            \u003cg clip-path=\"url(#underTag)\"\u003e\u003cuse href=\"#wrapped\" transform=\"translate(485 -194)\"/\u003e\u003c/g\u003e\n            \u003cpath d=\"M65 608L356 378 1186 454 907 711Z\" stroke=\"#ffdf80\" stroke-width=\"13\" fill=\"url(#within)\"/\u003e\n            \u003cpath d=\"M68 604L906 703 1185 449V670L899 915 70 811Z\" fill=\"url(#rim)\" opacity=\".43\" filter=\"url(#soft-light)\"/\u003e\n            \u003cg id=\"beams\" filter=\"url(#soft-light)\" fill=\"url(#rays)\"\u003e\u003cpath d=\"M187 559L-280-660 213-530 731 598Z\"/\u003e\u003cpath d=\"M606 624L998-750 1480-580 1022 527Z\"/\u003e\u003cpath d=\"M320 558L346-501 812-690 875 631Z\"/\u003e\u003c/g\u003e\n            \u003cg id=\"lid\"\u003e\u003cuse href=\"#wrapped\" clip-path=\"url(#lidcut)\"/\u003e\u003c/g\u003e\n          \u003c/g\u003e\n        \u003c/svg\u003e\n        \u003c/span\u003e\n      \u003c/button\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"foot\"\u003e\u003cbutton class=\"primary\" id=\"unwrap\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-open\"/\u003e\u003c/svg\u003e\u003cspan\u003e선물 열어보기\u003c/span\u003e\u003c/button\u003e\u003c/div\u003e\n  \u003c/section\u003e\n  \u003ccanvas id=\"magic\" aria-hidden=\"true\"\u003e\u003c/canvas\u003e\n  \u003csection id=\"village\" aria-label=\"눈 내리는 마을\" hidden\u003e\n    \u003cdiv class=\"verse\" id=\"verse\"\u003e\u003ch2 class=\"gold\" id=\"title\" lang=\"en\"\u003e\u003c/h2\u003e\u003cp class=\"greeting\" id=\"subtitle\"\u003e\u003c/p\u003e\u003c/div\u003e\n    \u003cbutton id=\"northstar\" aria-label=\"트리의 별을 눌러 소원 빌기\" hidden\u003e\u003cb\u003e\u003c/b\u003e\u003ci\u003e\u003c/i\u003e\u003ci\u003e\u003c/i\u003e\u003c/button\u003e\n    \u003cdiv class=\"foot\" id=\"inbox\"\u003e\n      \u003cbutton class=\"primary\" id=\"read\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-letter\"/\u003e\u003c/svg\u003e\u003cspan\u003e편지 읽어보기\u003c/span\u003e\u003c/button\u003e\n    \u003c/div\u003e\n    \u003cdiv id=\"end\" class=\"foot\" hidden\u003e\n      \u003cbutton class=\"soft\" id=\"reread\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-letter\"/\u003e\u003c/svg\u003e편지 다시 읽기\u003c/button\u003e\n      \u003cbutton class=\"soft\" id=\"again\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-again\"/\u003e\u003c/svg\u003e처음부터\u003c/button\u003e\n    \u003c/div\u003e\n    \u003cdiv id=\"towish\" class=\"foot\" hidden\u003e\u003cbutton class=\"soft\" id=\"back\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-letter\"/\u003e\u003c/svg\u003e편지로 돌아가기\u003c/button\u003e\u003c/div\u003e\n  \u003c/section\u003e\n  \u003cdiv id=\"flash\" aria-hidden=\"true\"\u003e\u003c/div\u003e\n  \u003csection id=\"letter\" aria-label=\"크리스마스 편지\" hidden\u003e\n    \u003cdiv id=\"sheet\"\u003e\n      \u003cdiv class=\"paper\"\u003e\n        \u003cimg id=\"stock\" src=\"../paper.webp\" alt=\"\"\u003e\n        \u003cdiv class=\"writing\" tabindex=\"0\"\u003e\n          \u003cp class=\"addressee\"\u003e\u003ci lang=\"en\"\u003eTo.\u003c/i\u003e\u003cspan id=\"to\"\u003e\u003c/span\u003e\u003c/p\u003e\n          \u003cdiv id=\"words\"\u003e\u003c/div\u003e\n          \u003cp class=\"sign\"\u003e\u003ci lang=\"en\"\u003eFrom.\u003c/i\u003e\u003cspan id=\"from\"\u003e\u003c/span\u003e\u003c/p\u003e\n        \u003c/div\u003e\n        \u003cbutton id=\"more\" aria-label=\"편지 이어 읽기\" hidden\u003e\u003csvg viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"m5 9 7 7 7-7\"/\u003e\u003c/svg\u003e\u003c/button\u003e\n        \u003cbutton id=\"close\" class=\"round\" aria-label=\"편지 닫기\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-close\"/\u003e\u003c/svg\u003e\u003c/button\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"letter-actions\"\u003e\n      \u003cbutton class=\"primary\" id=\"wish\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-wish\"/\u003e\u003c/svg\u003e\u003cspan\u003e소원 빌기\u003c/span\u003e\u003c/button\u003e\n      \u003cbutton class=\"round\" id=\"save\" aria-label=\"편지를 이미지로 저장\" title=\"편지 저장\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-save\"/\u003e\u003c/svg\u003e\u003c/button\u003e\n    \u003c/div\u003e\n  \u003c/section\u003e\n  \u003caside class=\"controls\" aria-label=\"재생 설정\"\u003e\n    \u003cbutton id=\"sound\" class=\"round\" aria-label=\"음악 켜기\" title=\"음악 켜기\" aria-pressed=\"false\"\u003e\u003csvg class=\"note\"\u003e\u003cuse href=\"#icon-note\"/\u003e\u003c/svg\u003e\u003cspan class=\"equalizer\"\u003e\u003ci\u003e\u003c/i\u003e\u003ci\u003e\u003c/i\u003e\u003ci\u003e\u003c/i\u003e\u003ci\u003e\u003c/i\u003e\u003ci\u003e\u003c/i\u003e\u003c/span\u003e\u003c/button\u003e\n    \u003cbutton id=\"full\" class=\"round\" aria-label=\"전체 화면\" title=\"전체 화면\"\u003e\u003csvg\u003e\u003cuse href=\"#icon-full\"/\u003e\u003c/svg\u003e\u003c/button\u003e\n  \u003c/aside\u003e\n  \u003cp id=\"notice\" role=\"status\" class=\"notice\"\u003e\u003c/p\u003e\n  \u003cp id=\"announce\" aria-live=\"polite\" class=\"sr\"\u003e\u003c/p\u003e\n\u003c/main\u003e\n\u003caudio id=\"track\" loop preload=\"auto\" src=\"../bells.mp3\"\u003e\u003c/audio\u003e\n\u003cscript type=\"application/json\" id=\"message\"\u003e@@PERSONAL@@\u003c/script\u003e\n\u003cscript\u003e\n'use strict';\nconst $=id=\u003edocument.getElementById(id);\nconst pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos,rand=Math.random;\nconst clamp=(x,lo=0,hi=1)=\u003eMath.max(lo,Math.min(x,hi));\nconst smooth=x=\u003e(x=clamp(x),x*x*(3-2*x));\nconst out=x=\u003e1-(1-clamp(x))**3;\nconst mix=(a,b,x)=\u003ea+(b-a)*x;\nconst rnd=(lo,hi)=\u003emix(lo,hi,rand());\nconst motion=matchMedia('(prefers-reduced-motion: reduce)');\nconst portrait=matchMedia('(max-aspect-ratio: 17/20)');\nconst palette=['255,194,85','255,94,117','127,218,255','255,233,182','255,151,209','137,255,209'];\nfunction sprite(color,shape){\n  const pad=document.createElement('canvas'),n=shape===1?128:64;\n  pad.width=pad.height=n;\n  const ctx=pad.getContext('2d');\n  ctx.translate(n/2,n/2);\n  ctx.scale(n/2,n/2);\n  const g=ctx.createRadialGradient(0,0,0,0,0,1);\n  const stops=shape===2?[[0,1],[.34,.97],[.68,.8],[1,0]]:shape===3?[[0,.84],[.43,.74],[.73,.58],[1,0]]:[[0,1],[.11,.95],[.21,.56],[.38,.22],[.65,.072],[1,0]];\n  for(const [p,a] of stops)g.addColorStop(p,'rgba('+color+','+a+')');\n  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);\n  if(shape===1){\n    ctx.fillStyle='#fffce1';ctx.beginPath();ctx.moveTo(0,-1);\n    for(let j=0;j\u003c4;j++){\n      ctx.bezierCurveTo(.037,-.09,.09,-.032,1,0);ctx.rotate(pi/2);\n    }\n    ctx.fill();\n  }\n  return pad;\n}\nconst light=palette.map(s=\u003esprite(s,0)),crystal=sprite('255,255,255',2),softSnow=sprite('227,239,255',3);\nconst star=sprite(palette[0],1),iceStar=sprite('167,212,255',1);\nfunction stamp(c,img,x,y,r,a){\n  if(a\u003c=.003||r\u003c=0)return;\n  c.globalAlpha=Math.min(1,a);c.drawImage(img,x-r,y-r,r*2,r*2);\n}\nclass Winter {\n  constructor(){\n    this.rear=$('sky').getContext('2d',{alpha:true});\n    this.front=$('magic').getContext('2d',{alpha:true});\n    this.dust=[];this.shows=[];this.frame=0;\n    this.gust=0;this.mouseX=0;this.mouseY=0;this.mx=0;this.my=0;\n    this.runes=Array.from({length:172},(_,i)=\u003e({angle:rnd(0,tau),r:rnd(.82,1.3),drift:rnd(.2,.55),offset:((rand()+rand())-1)*.24,seed:rnd(0,tau),sz:rnd(1,5),large:i%19===0}));\n    this.glints=Array.from({length:94},(_,i)=\u003e({x:rand(),y:rand(),sz:rnd(1,3.6),speed:rnd(.7,2),seed:rnd(0,tau),large:i%13===0}));\n    this.bulbs=Array.from({length:97},(_,i)=\u003e({a:rnd(-1,1),y:Math.sqrt(rand()),seed:rnd(0,tau),r:rnd(.003,.0095),bright:i%15===0}));\n    this.shoot=2.7;this.shine=0;\n  }\n  resize(w,h){\n    this.w=w;this.h=h;this.unit=Math.min(h,w*1.5);\n    const scale=Math.min(devicePixelRatio||1,Math.sqrt(2600000/(w*h)),2);\n    for(const ctx of [this.rear,this.front]){\n      ctx.canvas.width=Math.ceil(w*scale);ctx.canvas.height=Math.ceil(h*scale);ctx.setTransform(scale,0,0,scale,0,0);\n    }\n    const n=clamp(Math.ceil(w*h/4700),104,405);\n    this.snow=Array.from({length:n},(_,i)=\u003e{\n      const z=rand()**2, big=i%23===0;\n      return {x:rand(),y:rand(),z,s:rnd(.054,.098)*(.53+z),r:big?rnd(3.5,8.9):rnd(.5,1.3)+z*1.52,seed:rnd(0,tau),big,angle:rnd(-.3,.38),alpha:big?rnd(.16,.5):rnd(.32,.94)};\n    });\n  }\n  clear(){\n    this.dust=[];this.shows=[];this.warpStart=undefined;this.rocketTime=undefined;\n  }\n  scatter(x,y,number,impulse=1,tint=0,up=0,life=1){\n    if(motion.matches)return;\n    for(let i=0;i\u003cnumber;i++){\n      const a=rand()*tau,r=impulse*rnd(.15,1),v=this.unit*r;\n      this.dust.push({x,y,vx:cos(a)*v,vy:(sin(a)-up)*v,fall:this.unit*rnd(.14,.36),drag:rnd(1.7,3.3),life:rnd(.42,1.24)*life,age:0,size:rnd(1.7,7.5),tint,glint:i%13===0});\n    }\n  }\n  trail(x,y){\n    if(motion.matches||this.dust.length\u003e150)return;\n    for(let j=0;j\u003c2;j++)this.dust.push({x:x+rnd(-4,4),y:y+rnd(-5,5),vx:rnd(-17,17),vy:rnd(-38,-2),fall:100,drag:1.6,life:rnd(.22,.7),age:0,size:rnd(2,6),tint:0,glint:rand()\u003c.18});\n  }\n  tunnel(x,y){\n    this.warpStart=this.time;\n    this.warp=Array.from({length:300},(_,i)=\u003e{\n      const a=rand()*tau;\n      return {x,y,dx:cos(a),dy:sin(a),pos:rnd(.009,.125),factor:rnd(.6,1.45),sz:rnd(1,4),glint:i%14===0};\n    });\n  }\n  drawTunnel(c,t){\n    if(this.warpStart===undefined)return;\n    const u=(t-this.warpStart)/1.38;\n    if(u\u003e1){this.warpStart=undefined;return}\n    c.save();\n    c.globalCompositeOperation='lighter';c.lineCap='round';\n    c.strokeStyle='#ffdea1';\n    for(const p of this.warp){\n      const z=(Math.exp(u*p.factor*4.3)-.85)*p.pos,r=z*this.unit;\n      const x=p.x+r*p.dx,y=p.y+r*p.dy;\n      if(x\u003c0||x\u003ethis.w||y\u003c0||y\u003ethis.h)continue;\n      const opacity=smooth(7*u)*(1-smooth((u-.4)/.6));\n      const len=r*Math.min(.2,u*.32);\n      c.globalAlpha=opacity*.71;c.lineWidth=p.sz*clamp(z*2,.3,1.4);\n      c.beginPath();c.moveTo(x,y);c.lineTo(x-p.dx*len,y-p.dy*len);c.stroke();\n      stamp(c,p.glint?star:light[0],x,y,p.sz*(1+5*z),opacity);\n    }\n    c.restore();\n  }\n  fireworks(x,y,type='bloom',tint=0,scale=1){\n    if(motion.matches)return;\n    const count=type==='heart'?206:118;\n    const radius=Math.min(this.w*.33,this.h*.255)*scale;\n    const points=[];\n    for(let j=0;j\u003ccount;j++){\n      const a=tau*j/count,sp=rnd(.68,1),size=rnd(2.8,6.5);\n      let dx,dy,k=tint;\n      if(type==='heart'&&j\u003ccount*.82){\n        const f=a/.82;\n        dx=sin(f)**3;dy=-(13*cos(f)-5*cos(2*f)-2*cos(3*f)-cos(4*f))/16-.13;\n        dx+=rnd(-.028,.028);dy+=rnd(-.028,.028);\n        k=j%3===0?4:1;\n      }else if(type==='ring'&&j%4!==0){\n        dx=cos(a)*sp;dy=sin(a)*sp*.88;\n      }else{\n        const s=type==='heart'?rand()*.47:Math.sqrt(1-(2*rand()-1)**2)*sp;\n        dx=sin(a)*s;dy=cos(a)*s;\n        if(j%3===0)k=3;\n      }\n      points.push({dx:dx*radius,dy:dy*radius,size,life:rnd(1.17,2.23),k,phase:rand()*tau});\n    }\n    this.shows.push({x,y,age:0,radius,points,tint});\n    if(this.shows.length\u003e7)this.shows.shift();\n  }\n  drawShows(c,dt){\n    for(let f=this.shows.length-1;f\u003e=0;f--){\n      const s=this.shows[f],t=s.age+=dt;\n      if(t\u003e2.26){this.shows.splice(f,1);continue}\n      stamp(c,light[s.tint],s.x,s.y,s.radius*(1.1+t),.54*(1-smooth(t*1.8)));\n      stamp(c,star,s.x,s.y,s.radius*.72,.9*(1-smooth(t*3)));\n      const progress=1-Math.exp(-3.6*t),past=1-Math.exp(-3.6*Math.max(0,t-.067));\n      const gravity=t*t*.132*s.radius,previous=(t-.067)**2*.132*s.radius;\n      for(const p of s.points){\n        if(t\u003e=p.life)continue;\n        const a=1-smooth((t/p.life-.38)/.62);\n        const x=s.x+p.dx*progress,y=s.y+p.dy*progress+gravity;\n        const b=(.71+.29*sin(18*t+p.phase));\n        c.globalAlpha=b*a*.83;c.lineWidth=p.size*.24;c.strokeStyle='rgb('+palette[p.k]+')';\n        c.beginPath();c.moveTo(s.x+p.dx*past,s.y+p.dy*past+previous);c.lineTo(x,y);c.stroke();\n        stamp(c,light[p.k],x,y,p.size*1.2,a*b);\n        stamp(c,crystal,x,y,p.size*.235,a*.9);\n        if(p.phase\u003c.3)stamp(c,star,x,y,p.size*2.8,a*b*.84);\n      }\n    }\n  }\n  fly(t,tx,ty){\n    const f=clamp(t/1.15),q=out(f);\n    const x=tx+sin(f*2*pi)*this.w*.036,y=ty-q*(ty-this.h*.176);\n    this.trail(x,y);\n    stamp(this.front,light[0],x,y,this.unit*.077,1);\n    stamp(this.front,star,x,y,this.unit*.044,1);\n  }\n  dusting(c,dt,t){\n    for(let i=this.dust.length-1;i\u003e=0;i--){\n      const p=this.dust[i];p.age+=dt;\n      if(p.age\u003ep.life){this.dust.splice(i,1);continue}\n      const drag=Math.exp(-p.drag*dt);\n      p.vx*=drag;p.vy=p.vy*drag+p.fall*dt;\n      p.x+=p.vx*dt;p.y+=p.vy*dt;\n      const f=p.age/p.life,a=(1-f**1.6)*(.86+.14*sin(t*13+p.x));\n      stamp(c,p.glint?star:light[p.tint],p.x,p.y,p.size*(p.glint?1.75:1)*(1-.5*f),a);\n    }\n  }\n  dustRing(x,y,s,t,strength,spin){\n    const c=this.rear,f=this.front;\n    const tail=Math.max(0,strength);\n    if(!tail)return;\n    const pos=(a,r,off)=\u003e[x+s*r*cos(a),y+s*(r*.245*sin(a)-r*.22*cos(a)+off)];\n    for(let band=0;band\u003c2;band++){\n      const start=t*.53+spin+band*pi;\n      const path=band===0?.775:.725;\n      const length=2.75;\n      for(let i=0;i\u003c62;i++){\n        const p=i/62,a=start-p*length,alpha=(1-p)**1.7*tail;\n        const ctx=sin(a)\u003e0?f:c;\n        const one=pos(a,path+.02*cos(2*a),.035*band+.056*sin(2*a));\n        const b=a-length/62,two=pos(b,path+.02*cos(2*b),.035*band+.056*sin(2*b));\n        ctx.globalAlpha=alpha*.38;ctx.strokeStyle='#ffce78';ctx.lineWidth=clamp(.003*s,.65,2);\n        ctx.beginPath();ctx.moveTo(...one);ctx.lineTo(...two);ctx.stroke();\n        stamp(ctx,light[0],one[0],one[1],s*.036,alpha*.095);\n        if(i===0){stamp(ctx,star,...one,s*.042,tail);stamp(ctx,light[0],...one,s*.073,.73*tail)}\n      }\n    }\n    for(const d of this.runes){\n      const a=d.angle+t*d.drift+spin,back=sin(a)\u003c0;\n      const [px,py]=pos(a,.702*d.r,d.offset+.039*sin(t*1.1+d.seed)+.055*sin(2*a));\n      const alpha=(.36+.33*sin(t*2.4+d.seed)+.23*(.5+.5*sin(t*4+d.seed)))*tail;\n      const scale=clamp(s/330,.66,1.8);\n      const sz=scale*d.sz*(back?.79:1);\n      const ctx=back?c:f;\n      stamp(ctx,d.large?star:light[0],px,py,d.large?sz*3:sz*1.55,alpha*1.13);\n      stamp(ctx,crystal,px,py,Math.max(.7,sz*.37),alpha*.94);\n    }\n    c.globalAlpha=1;f.globalAlpha=1;\n  }\n  snowfall(c,t,dt){\n    const wind=.012+.013*sin(t*.67)+.021*this.mx;\n    const par=clamp(this.h/900,.67,1.55);\n    for(const flake of this.snow){\n      flake.y+=flake.s*dt;\n      flake.x+=((wind+flake.angle*flake.s)*this.h/this.w+.006*sin(flake.seed+t*.63))*dt;\n      if(flake.y\u003e1.03){flake.y=-.03;flake.x=rand()}\n      if(flake.x\u003e1.03)flake.x=-.03;\n      if(flake.x\u003c-.03)flake.x=1.03;\n      const x=this.w*flake.x+sin(flake.seed+t*.6)*17*flake.z,y=this.h*flake.y;\n      const r=flake.r*par,alpha=flake.alpha*(.8+.2*sin(t*1.6+flake.seed));\n      const near=flake.big||flake.z\u003e.68;\n      const ctx=near?this.front:c;\n      stamp(ctx,flake.big?softSnow:crystal,x,y,r,alpha);\n      if(!flake.big&&flake.z\u003e.47)stamp(ctx,light[2],x,y,r*2.9,alpha*.17);\n    }\n  }\n  sparkle(t,scene,xm,ym){\n    const c=this.rear,w=this.w,h=this.h;\n    for(const g of this.glints){\n      const p=.5+.5*sin(t*g.speed+g.seed);\n      const s=p**5;\n      const y=g.y*h,x=g.x*w;\n      if(y\u003ch*.41){\n        stamp(c,g.large?iceStar:light[2],x,y,g.sz*(g.large?3.3:2),s*.88);\n      }else if(y\u003eh*.69){\n        stamp(c,g.large?star:light[0],x,y+sin(t+g.seed)*3,g.sz*(g.large?3.7:2),s*.9);\n      }\n    }\n    if(scene==='intro'){\n      const mobile=portrait.matches;\n      const ws=mobile?Math.min(w*.445,h*.26):Math.min(w*.38,h*.521);\n      const size=clamp(h*.018,9,27),yd=mobile?h*.252:h*.202;\n      const specs=[[-1.03,-.015,1.12],[1.01,.017,1.23],[-.94,.036,.56],[.91,-.044,.68]];\n      for(let j=0;j\u003cspecs.length;j++){\n        const [u,v,k]=specs[j],a=.69+.31*sin(t*1.8+j);\n        stamp(c,star,w*.5+ws*u,yd+v*h,size*k,a);\n        stamp(c,light[0],w*.5+ws*u,yd+v*h,size*2*k,.32*a);\n      }\n    }\n    if(t\u003ethis.shoot && !motion.matches){\n      const n=t-this.shoot;\n      if(n\u003e1.2){this.shoot=t+rnd(4.4,9.5);this.startX=rnd(.21,1.13)}\n      else{\n        const r=this.unit*.43,z=n*.91;\n        const x=w*(this.startX||.85)-r*z,y=h*.032+r*z*.46;\n        const a=sin(n/1.2*pi)**1.5;\n        const trail=c.createLinearGradient(x,y,x+r*.27,y-r*.123);\n        trail.addColorStop(0,'#ffefcc');trail.addColorStop(1,'#afd2ff00');\n        c.globalAlpha=a*.78;c.strokeStyle=trail;c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(x+r*.27,y-r*.123);c.stroke();\n        stamp(c,star,x,y,8,a);\n      }\n    }\n    if(['village','wish','end','flying','letter'].includes(scene)){\n      const d=ym-this.starY;\n      for(const b of this.bulbs){\n        const x=xm+b.a*(.035+.35*b.y)*d,y=ym+b.y*this.treeHeight;\n        const a=(.5+.5*sin(b.seed+t*1.7))**3;\n        stamp(c,b.bright?star:light[0],x,y,b.r*h*(b.bright?2.3:1.34),a);\n      }\n      stamp(c,light[0],xm,ym,this.unit*(.112+.015*sin(t*2)),.58+.19*sin(t*2.6));\n      stamp(c,star,xm,ym,this.unit*.053,.56+.32*sin(t*2));\n    }\n    c.globalAlpha=1;\n  }\n  render({dt,time,scene,center,giftY,size,starX,starY,treeHeight,fade,spin,flyTime}){\n    this.time=time;this.treeHeight=treeHeight;this.starY=starY-treeHeight;\n    for(const c of [this.rear,this.front]){c.globalAlpha=1;c.clearRect(0,0,this.w,this.h)}\n    this.sparkle(time,scene,starX,starY);\n    this.snowfall(this.rear,time,dt);\n    const f=this.front;\n    this.rear.globalCompositeOperation=f.globalCompositeOperation='lighter';\n    if(fade\u003e0)this.dustRing(center,giftY,size,time,fade,spin);\n    this.drawTunnel(f,time);\n    if(flyTime!==null && flyTime\u003c1.16)this.fly(flyTime,starX,starY);\n    this.dusting(f,dt,time);\n    this.drawShows(f,dt);\n    this.rear.globalCompositeOperation=f.globalCompositeOperation='source-over';\n    this.rear.globalAlpha=f.globalAlpha=1;\n  }\n}\n\nconst stage=$('stage'),forest=$('forest'),plaza=$('plaza'),present=$('floating'),starButton=$('northstar');\nconst song=$('track'),audioButton=$('sound'),winter=new Winter(),book=document.querySelector('.writing');\nlet msg=JSON.parse($('message').textContent),scene='intro',returnTo='village',startedAt=0;\nlet W=0,H=0,boxSize=0,boxY=0,starX=0,starY=0,treeHeight=0;\nlet t=0,last=0,since=0,hasBurst=false,hasWarp=false,fireCount=0;\nlet wanted=false,soundChosen=false,sleeping=false,noticeTimer=0,refresh=true,usingKeys=false;\nconst demo=msg.preview===true && window!==window.parent;\nconst motionOff=()=\u003emotion.matches;\nfunction notice(s){\n  $('notice').textContent=s;\n  $('notice').classList.add('on');\n  clearTimeout(noticeTimer);\n  noticeTimer=setTimeout(()=\u003e$('notice').classList.remove('on'),2300);\n}\nfunction moreText(){\n  const long=book.scrollHeight\u003ebook.clientHeight+2;\n  const done=book.scrollTop+book.clientHeight\u003e=book.scrollHeight-3;\n  book.classList.toggle('long',long);\n  book.classList.toggle('bottom',long&&done);\n  $('more').hidden=!long||done;\n}\nbook.addEventListener('scroll',moreText,{passive:true});\n$('more').onclick=()=\u003ebook.scrollBy({top:book.clientHeight*.79,behavior:motionOff()?'instant':'smooth'});\nfunction fitLetter(){\n  if($('letter').hidden)return;\n  book.classList.remove('long','bottom');\n  book.style.fontSize='';\n  book.style.gap='';\n  $('words').style.lineHeight='';\n  if(book.scrollHeight\u003ebook.clientHeight+2){\n    book.style.gap='1.55cqw';$('words').style.lineHeight='1.48';\n    for(let s=3.86;s\u003e=3.56 && book.scrollHeight\u003ebook.clientHeight+2;s-=.1)book.style.fontSize='max(14px,'+s+'cqw)';\n  }\n  moreText();\n}\nfunction forWhom(fallback){\n  return msg.to?msg.to+(/(에게|한테|께)$/.test(msg.to)?'':'에게'):fallback;\n}\nfunction setMessage(data){\n  msg=data;\n  $('to').textContent=msg.to||'소중한 너에게';\n  $('from').textContent=msg.from||'너의 산타';\n  $('words').textContent=msg.message;\n  document.title='Merry Christmas'+(msg.to?' · '+msg.to:'');\n  fitLetter();refresh=true;\n}\nfunction resize(){\n  W=stage.clientWidth;H=stage.clientHeight;\n  if(!W||!H)return;\n  const mobile=portrait.matches;\n  const bgWidth=mobile?Math.max(H*.454,W*1.022):Math.max(W*1.022,H*1.29);\n  const bgHeight=mobile?Math.max(H*1.02,W*1.39):Math.max(H*1.022,W*.453);\n  const offsetX=(W-bgWidth)/2,offsetY=(H-bgHeight)*(mobile?.58:.50);\n  for(const el of [forest,plaza]){\n    Object.assign(el.style,{width:bgWidth+'px',height:bgHeight+'px',left:offsetX+'px',top:offsetY+'px'});\n  }\n  starX=offsetX+bgWidth*(mobile?453/898:839/1672);\n  starY=offsetY+bgHeight*(mobile?776/1751:314/941);\n  treeHeight=bgHeight*(mobile?.249:.442);\n  starButton.style.left=starX+'px';starButton.style.top=starY+'px';\n  const rect=$('boxplace').getBoundingClientRect();\n  boxSize=rect.width;boxY=rect.top+boxSize/2;\n  winter.resize(W,H);\n  fitLetter();refresh=true;\n}\nfunction buttonHint(el,str){el.title=str;el.setAttribute('aria-label',str)}\nfunction audioState(){\n  const on=!song.paused;\n  audioButton.setAttribute('aria-pressed',String(on));\n  buttonHint(audioButton,on?'음악 끄기':'음악 켜기');\n}\nsong.volume=.76;\nsong.onplay=song.onpause=audioState;\nfunction music(on){\n  wanted=on;\n  if(!on){song.pause();audioState();return}\n  song.play().then(audioState).catch(err=\u003e{\n    if(err.name==='AbortError')return;\n    wanted=false;audioState();notice('음악 버튼을 다시 눌러 주세요');\n  });\n}\naudioButton.onclick=()=\u003e{soundChosen=true;music(song.paused)};\ndocument.addEventListener('visibilitychange',()=\u003e{\n  if(document.hidden){\n    sleeping=!song.paused;if(sleeping)song.pause();\n  }else{\n    if(wanted&&sleeping)music(true);\n    sleeping=false;last=0;refresh=true;\n  }\n});\nconst full=$('full');\nif(!document.fullscreenEnabled||demo)full.hidden=true;\nfull.onclick=async()=\u003e{\n  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}\n  catch{notice('이 브라우저에서는 전체 화면을 지원하지 않아요')}\n};\ndocument.addEventListener('fullscreenchange',()=\u003e{\n  const big=!!document.fullscreenElement;\n  full.firstElementChild.firstElementChild.setAttribute('href',big?'#icon-fit':'#icon-full');\n  buttonHint(full,big?'전체 화면 끝내기':'전체 화면');\n  resize();\n});\nfunction activate(name,focus){\n  scene=name;stage.dataset.scene=name;startedAt=t;since=0;refresh=true;\n  $('notice').classList.remove('on');\n  const onIntro=name==='intro'||name==='opening';\n  $('intro').hidden=!onIntro;\n  $('intro').inert=name!=='intro';\n  $('village').hidden=onIntro||name==='letter'||name==='flying';\n  $('inbox').hidden=name!=='village';\n  $('towish').hidden=starButton.hidden=name!=='wish';\n  $('end').hidden=name!=='end';\n  $('letter').hidden=name!=='letter';\n  if(name!=='opening'){\n    forest.style.opacity=onIntro?'1':'0';\n    plaza.style.opacity=onIntro?'0':'1';\n    plaza.style.transform='none';$('flash').style.opacity='0';\n  }\n  if(!onIntro){\n    const title=name==='wish'?'Make a Wish':name==='end'?'Merry Christmas':'For You';\n    const sub=name==='wish'?'소원을 하나 떠올리고 트리의 별을 눌러 줘.':name==='end'?'네가 바라는 모든 일이 이루어지길.':forWhom('너에게')+' 쓴 편지를 트리 아래에 두었어.';\n    $('title').replaceChildren();\n    const h=document.createElement('span');h.textContent=title;$('title').append(h);\n    $('subtitle').textContent=sub;\n    if(name==='letter')$('announce').textContent=$('to').textContent+', '+msg.message;\n    else if(name!=='flying')$('announce').textContent=title+'. '+sub;\n  }\n  if(focus&&usingKeys)requestAnimationFrame(()=\u003e$(focus).focus({preventScroll:true}));\n}\nfunction start(){\n  winter.clear();winter.mx=winter.my=winter.mouseX=winter.mouseY=0;\n  activate('intro','unwrap');\n  $('intro').firstElementChild.style.opacity='';document.querySelector('#intro .foot').style.opacity='';\n  $('whole').setAttribute('visibility','visible');$('pieces').setAttribute('visibility','hidden');\n  present.style.opacity='1';$('shadow').style.opacity='1';$('shadow').style.transform='';\n  present.style.transform='none';\n  document.querySelector('.gift-halo').hidden=false;\n  forest.style.transform='';\n  if(!demo){music(false);song.currentTime=0}\n  $('announce').textContent='메리 크리스마스.';\n  resize();\n}\nfunction unwrap(){\n  if(scene!=='intro')return;\n  if(!demo&&(!soundChosen||wanted))music(true);\n  activate('opening');hasBurst=hasWarp=false;\n  $('whole').setAttribute('visibility','hidden');$('pieces').setAttribute('visibility','visible');\n  $('beams').setAttribute('opacity','0');$('lid').removeAttribute('transform');\n  if(motionOff())activate('village','read');\n}\nfunction opening(u){\n  const pull=smooth(u/.43),lift=out((u-.42)/.67),amount=out((u-.45)/1.28);\n  const pop=smooth((u-.44)/.21),wash=smooth((u-1.03)/.43);\n  const vanish=smooth((u-1.53)/.97);\n  const rotate=-22*amount+52*amount**4;\n  const x=amount**1.8*580, y=-lift*584-490*amount**2;\n  const shrink=1-.067*pull+.139*lift+.24*wash;\n  const wobble=sin(29*u)*pull*(1-pop)*2;\n  $('lid').setAttribute('transform','translate('+x+' '+y+') rotate('+rotate+' 607 550)');\n  $('beams').setAttribute('opacity',String(pop*.86));\n  present.style.transform='translateY('+((pull*.026-lift*.056+wash*.06)*boxSize)+'px) rotate('+wobble+'deg) scale('+shrink+')';\n  present.style.opacity=String(1-wash);\n  $('shadow').style.opacity=String(1-wash);\n  document.querySelector('.gift-halo').hidden=u\u003e1.28;\n  $('intro').firstElementChild.style.opacity=document.querySelector('#intro .foot').style.opacity=String(1-smooth(u/.45));\n  $('flash').style.opacity=String(wash*(1-vanish));\n  forest.style.transform='scale('+(1+.2*wash)+')';\n  if(u\u003e1.47){\n    forest.style.opacity=0;plaza.style.opacity=1;\n    plaza.style.transform='scale('+(1.135-.135*out((u-1.47)/1.24))+')';\n  }\n  const c=winter.front,px=W/2,py=boxY-boxSize*.055;\n  if(pop\u003e0&&u\u003c1.5){\n    c.save();c.globalCompositeOperation='lighter';\n    stamp(c,light[0],px,py,boxSize*(.26+lift*.82),pop*.85);\n    stamp(c,star,px,py,boxSize*(.17+lift*.32),pop*.92);\n    stamp(c,light[3],px,py,boxSize*(.16+lift*.24),pop*.8);\n    if(!hasBurst){\n      hasBurst=true;winter.scatter(px,py,145,.49,0,.79,1.4);\n    }\n    c.restore();\n  }\n  if(u\u003e.81&&!hasWarp){hasWarp=true;winter.tunnel(px,py)}\n  if(u\u003e=2.56||motionOff())activate('village','read');\n}\nfunction readLetter(){\n  if(!['end','village','wish'].includes(scene))return;\n  returnTo=scene==='end'?'end':'village';winter.clear();\n  activate('letter','wish');\n  $('wish').lastElementChild.textContent=returnTo==='end'?'다시 소원 빌기':'소원 빌기';\n  book.scrollTop=0;\n  fitLetter();requestAnimationFrame(fitLetter);\n}\nfunction closeLetter(){if(scene==='letter')activate(returnTo,returnTo==='village'?'read':'reread')}\nfunction fly(){\n  if(scene!=='wish')return;\n  activate('flying');fireCount=0;\n  winter.scatter(starX,starY,65,.34,0,.36);\n  if(motionOff())activate('end','reread');\n}\nfunction finale(u){\n  const marks=[1.04,1.43,1.72,2.24,2.56,2.97,3.14];\n  const data=[[.5,.18,'heart',1,.67],[.23,.227,'bloom',0,.79],[.78,.21,'ring',2,.77],[.37,.28,'bloom',3,.62],[.69,.27,'bloom',4,.68],[.12,.17,'ring',0,.65],[.9,.165,'bloom',0,.64]];\n  while(fireCount\u003cmarks.length&&u\u003e=marks[fireCount]){\n    const [x,y,style,color,s]=data[fireCount++];\n    winter.fireworks(x*W,y*H,style,color,s);\n  }\n  if(u\u003e=3.38||motionOff())activate('end','reread');\n}\n$('unwrap').onclick=$('present').onclick=unwrap;\n$('read').onclick=$('reread').onclick=$('back').onclick=readLetter;\n$('close').onclick=closeLetter;\n$('letter').onclick=e=\u003e{if(e.target===$('letter'))closeLetter()};\n$('wish').onclick=()=\u003eactivate('wish','northstar');\nstarButton.onclick=fly;\n$('again').onclick=()=\u003e{soundChosen=soundChosen&&!wanted;start()};\nlet lastTrail=0,lastSky=0;\nstage.addEventListener('pointermove',e=\u003e{\n  if(motionOff()||scene==='letter'||demo)return;\n  winter.mouseX=2*e.clientX/W-1;winter.mouseY=2*e.clientY/H-1;\n  if(t-lastTrail\u003e.018&&!e.target.closest('button')){winter.trail(e.clientX,e.clientY);lastTrail=t}\n});\nstage.addEventListener('pointerleave',()=\u003e{winter.mouseX=0;winter.mouseY=0});\nstage.addEventListener('pointerdown',()=\u003e{usingKeys=false},{capture:true});\nstage.addEventListener('click',e=\u003e{\n  if(e.target.closest('button')||scene==='letter'||scene==='opening'||scene==='flying'||demo)return;\n  const x=e.clientX,y=e.clientY;\n  if(scene==='end'){\n    if(t-lastSky\u003e.1){\n      lastSky=t;\n      winter.fireworks(x,y,rand()\u003c.26?'heart':rand()\u003c.6?'bloom':'ring',Math.floor(rand()*6),rnd(.47,.89));\n    }\n  }else if(scene==='village'&&Math.abs(x-starX)\u003ctreeHeight*.5&&y\u003estarY-35&&y\u003cstarY+treeHeight*1.15)readLetter();\n  else if(scene==='wish'&&Math.hypot(x-starX,y-starY)\u003cMath.max(42,H*.09))fly();\n  else winter.scatter(x,y,25,.152,0,.56,.94);\n});\ndocument.addEventListener('keydown',e=\u003e{\n  usingKeys=true;\n  if(e.key==='Escape'){\n    if(scene==='letter')closeLetter();\n    else if(scene==='wish')readLetter();\n  }\n  if((e.key==='Enter'||e.key===' ')&&e.target===document.body&&!e.repeat){\n    e.preventDefault();\n    if(scene==='intro')unwrap();else if(scene==='village')readLetter();else if(scene==='wish')fly();\n  }\n});\nfunction frame(now){\n  requestAnimationFrame(frame);\n  if(document.hidden||!W||!H)return;\n  if(motionOff()&&!refresh&&scene!=='opening'&&scene!=='flying')return;\n  if(!refresh&&last&&now-last\u003c(scene==='letter'?62:14))return;\n  const dt=last?Math.min((now-last)/1000,.08):1/60;last=now;\n  if(!motionOff())t+=dt;\n  refresh=false;since=t-startedAt;\n  const relax=1-Math.exp(-4.5*dt);\n  winter.mx+=(winter.mouseX-winter.mx)*relax;\n  winter.my+=(winter.mouseY-winter.my)*relax;\n  let fade=scene==='intro'?1:0,spin=0,dy=0,dx=0;\n  if(scene==='intro'){\n    const float=motionOff()?0:sin(t*1.58);\n    dx=winter.mx*boxSize*.02;dy=(float*.018+winter.my*.009)*boxSize;\n    const angle=winter.mx*1.45+float*.54;\n    present.style.transform='translate3d('+dx+'px,'+dy+'px,0) rotate('+angle+'deg)';\n    $('shadow').style.transform='translateX('+dx*.55+'px) scale('+(1-float*.048)+')';\n    $('shadow').style.opacity=String(.87+float*.13);\n    forest.style.transform='translate3d('+(-winter.mx*W*.007)+'px,'+(-winter.my*H*.006)+'px,0)';\n  }\n  if(scene==='opening'){fade=1-smooth((since-.16)*1.24);spin=since*since*4}\n  if(scene==='flying')finale(since);\n  winter.render({dt,time:t,scene,center:W/2+dx,giftY:boxY+dy+boxSize*.117,size:boxSize,starX,starY,treeHeight,fade,spin,flyTime:scene==='flying'?since:null});\n  if(scene==='opening')opening(since);\n}\nfunction wrap(ctx,text,width){\n  const result=[];\n  for(const row of text.split(/\\r?\\n/)){\n    if(!row.trim()){result.push('');continue}\n    let s='';\n    for(const word of row.split(/(\\s+)/)){\n      if(ctx.measureText(s+word).width\u003c=width){s+=word;continue}\n      if(s.trim())result.push(s.trimEnd());s='';\n      for(const ch of word.trimStart()){\n        if(ctx.measureText(s+ch).width\u003ewidth){result.push(s);s=''}\n        s+=ch;\n      }\n    }\n    if(s)result.push(s.trimEnd());\n  }\n  return result;\n}\nasync function saveLetter(){\n  try{\n    await Promise.all([document.fonts.ready,$('stock').decode()]);\n    const cv=document.createElement('canvas'),c=cv.getContext('2d'),paper=$('stock');\n    const unit=1440,tx=135,w=unit-tx*2,fs=55,lh=84;\n    const font=fs+'px Letter,Gowun,serif';\n    c.font=font;\n    const lines=wrap(c,msg.message,w);\n    const length=lines.reduce((a,b)=\u003ea+(b?lh:lh*.56),0);\n    const content=260+length;\n    const fullHeight=Math.max(1800,Math.ceil(content+660)),scale=Math.min(1,7800/fullHeight);\n    cv.width=Math.ceil(unit*scale);cv.height=Math.ceil(fullHeight*scale);\n    c.scale(scale,scale);\n    const extra=fullHeight-1800;\n    c.drawImage(paper,0,0,1122,600,0,0,unit,770);\n    c.drawImage(paper,0,600,1122,202,0,770,unit,260+extra);\n    c.drawImage(paper,0,802,1122,600,0,1030+extra,unit,770);\n    function line(label,who,y,right){\n      c.fillStyle='#801b22';c.font='82px Script,cursive';\n      const l=c.measureText(label).width+27;\n      c.font='61px Letter,Gowun,serif';\n      const start=right?tx+w-l-Math.min(c.measureText(who).width,w-l):tx;\n      c.fillText(who,start+l,y,w-l);\n      c.font='82px Script,cursive';c.fillText(label,start,y);\n    }\n    const y0=260+(fullHeight-630-content)/2;\n    line('To.',$('to').textContent,y0+61,false);\n    c.font=font;c.fillStyle='#452a20';\n    let y=y0+192;\n    for(const l of lines){if(l)c.fillText(l,tx,y,w);y+=l?lh:lh*.56}\n    line('From.',$('from').textContent,y+65,true);\n    cv.toBlob(blob=\u003e{\n      if(!blob){notice('이미지를 저장할 수 없어요');return}\n      const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='크리스마스 편지.png';\n      document.body.append(link);link.click();link.remove();\n      setTimeout(()=\u003eURL.revokeObjectURL(link.href),60000);\n      notice('편지를 이미지로 만들었어요');\n    },'image/png');\n  }catch{notice('편지를 저장할 수 없어요')}\n}\n$('save').onclick=saveLetter;\nwindow.addEventListener('resize',resize);\nmotion.addEventListener?.('change',()=\u003e{winter.clear();refresh=true});\nnew ResizeObserver(resize).observe(stage);\ndocument.fonts.ready.then(()=\u003e{resize();fitLetter()});\nsetMessage(msg);start();\nif(demo){\n  function updatePreview(data,mode){\n    setMessage(data);\n    if(mode==='letter'&&scene!=='letter'){\n      activate('village');readLetter();\n    }\n    if(mode==='intro'&&scene!=='intro')start();\n    if(scene==='letter'){book.scrollTop=0;fitLetter()}\n  };\n  window.addEventListener('message',e=\u003e{\n    if(e.source===window.parent && e.data?.action==='preview')updatePreview(e.data.letter,e.data.mode);\n  });\n  updatePreview(msg,msg.mode);\n}\nrequestAnimationFrame(frame);\n\n\u003c/script\u003e\n\u003c!--\ngreat-vibes\nCopyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n—————————————————————————————-\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n—————————————————————————————-\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting — in part or in whole — any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n\ncinzel\nCopyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n—————————————————————————————-\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n—————————————————————————————-\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting — in part or in whole — any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n\ngowun-batang\nCopyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang) GowunBatang-Bold.ttf: Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n—————————————————————————————-\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n—————————————————————————————-\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting — in part or in whole — any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n--\u003e\n\u003c/body\u003e\n\u003c/html\u003e\n";
+const initial={"to":"","from":"너의 산타","message":"눈이 오지 않아도 네 크리스마스엔\n꼭 눈이 내렸으면 했어.\n\n그래서 작은 마을을 만들고\n제일 큰 트리에 불을 켰어.\n\n올해 나랑 함께 웃어 줘서 고마워.\n내년에도 우리, 별것 아닌 일로 실컷 웃자.\n\n메리 크리스마스!"};
+const form=document.getElementById('composer'),el=form.elements,who=el.namedItem('to'),sender=el.namedItem('from');
+const words=document.getElementById('bodyText'),counter=document.getElementById('counter');
+const note=document.getElementById('feedback'),frame=document.getElementById('sample');
+const menu=[...document.querySelectorAll('button[data-page]')],small=matchMedia('(max-width:845px)');
+let mode='letter',loaded=false;
+who.value=initial.to;sender.value=initial.from;words.value=initial.message;
+const data=()=>({to:who.value.trim(),from:sender.value.trim(),message:words.value.trim()});
+function render(d){
+  return template.replace('@@PERSONAL@@',()=>JSON.stringify(d).replace(/</g,'\\u003c').replace(/>/g,'\\u003e'));
+}
+function frameMode(next,reload=false){
+  const playing=next==='play';
+  if(mode==='play'||playing)reload=true;
+  mode=next;
+  for(const b of menu)b.setAttribute('aria-pressed',String(b.dataset.page===mode));
+  if(small.matches&&!document.body.classList.contains('show')){loaded=false;return}
+  if(reload||!loaded){
+    frame.srcdoc=render(playing?data():{...data(),preview:true,mode});
+    loaded=true;
+  }else updatePreview();
+}
+function refresh(){
+  counter.textContent=words.value.length;
+  note.textContent='';
+  document.getElementById('address').hidden=true;
+  document.getElementById('check').hidden=true;
+  if(mode==='play')frameMode('letter');
+  else frameMode(mode);
+}
+function updatePreview(){
+  if(mode!=='play'&&loaded&&frame.hasAttribute('srcdoc')){
+    frame.contentWindow.postMessage({action:'preview',letter:data(),mode},'*');
+  }
+}
+frame.onload=updatePreview;
+form.addEventListener('input',refresh);
+for(const b of menu)b.onclick=()=>frameMode(b.dataset.page);
+document.getElementById('show').onclick=()=>{document.body.classList.add('show');frameMode('letter',true)};
+function closeSample(){
+  document.body.classList.remove('show');
+  if(small.matches){frame.removeAttribute('srcdoc');loaded=false}
+}
+document.getElementById('hide').onclick=closeSample;
+small.addEventListener('change',()=>{closeSample();if(!small.matches)frameMode('letter',true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('show'))closeSample()});
+function giftLink(d){
+  const home='https://baegopayolo.github.io/winter-post/';
+  const parts=[d.to,d.from===initial.from?'':d.from,d.message===initial.message?'':d.message];
+  if(!parts.some(Boolean))return home;
+  const raw=String.fromCharCode(parts[0].length,parts[1].length)+parts.join('');
+  let bytes='';
+  for(let i=0;i<raw.length;i++){
+    const ch=raw.charCodeAt(i);
+    if(ch<128)bytes+=String.fromCharCode(ch);
+    else if(ch>=44032&&ch<55204)bytes+=String.fromCharCode(128+((ch-44032)>>8),(ch-44032)&255);
+    else bytes+=String.fromCharCode(255,ch>>8,ch&255);
+  }
+  return home+'#w1'+btoa(bytes).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'Z';
+}
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const d=data();
+  if(!d.message){words.focus();note.textContent='편지 내용을 적어 주세요.';return}
+  const url=giftLink(d),field=document.getElementById('address'),check=document.getElementById('check');
+  field.value=url;check.href=url;check.hidden=false;
+  field.onclick=()=>field.select();
+  let success=false;
+  try{await navigator.clipboard.writeText(url);success=true}catch{
+    field.hidden=false;field.focus();field.select();
+    try{success=document.execCommand('copy')}catch{}
+  }
+  field.hidden=success;
+  note.textContent=success?'복사했어요! 카톡 대화창에 붙여 넣어 보내세요.':'아래 주소 전체를 복사해서 보내세요.';
+};
+
+refresh();
+</script>
+<!--
+great-vibes
+Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+cinzel
+Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+gowun-batang
+Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang) GowunBatang-Bold.ttf: Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body>
+</html>
