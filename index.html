@@ -755,6 +755,7 @@ function opening(u){
   if(u>=2.56||motionOff())activate('village','read');
 }
 function readLetter(){
+  if(!letterReady())return;
   if(!['end','village','wish'].includes(scene))return;
   returnTo=scene==='end'?'end':'village';winter.clear();
   activate('letter','wish');
@@ -904,13 +905,53 @@ window.addEventListener('resize',resize);
 motion.addEventListener?.('change',()=>{winter.clear();refresh=true});
 new ResizeObserver(resize).observe(stage);
 document.fonts.ready.then(()=>{resize();fitLetter()});
-function getSharedLetter(){
-  const source=location.hash;
-  if(!source.startsWith('#w1'))return;
+const winterHome='https://baegopayolo.github.io/winter-post/';
+const postbox='https://winter-post-store-q28e5.paddeddill1.chatgpt.site/v1/';
+function asCode(data){
+  return btoa(String.fromCharCode(...new Uint8Array(data))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function fromCode(value){
+  return Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0));
+}
+async function envelopeKeys(raw){
+  const bytes=new TextEncoder().encode('winter-post/1/');
+  const id=await crypto.subtle.digest('SHA-256',new Uint8Array([...bytes,...raw]));
+  const key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt']);
+  return {url:postbox+asCode(id),key};
+}
+async function deliver(url,options={}){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const r=await fetch(url,{...options,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+    if(!r.ok)throw new Error('Letter unavailable');
+    return await r.text();
+  }finally{clearTimeout(timer)}
+}
+async function sealLetter(letter){
+  const raw=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const {url,key}=await envelopeKeys(raw);
+  const payload=new TextEncoder().encode(JSON.stringify(letter));
+  const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,payload);
+  const body=asCode([...iv,...new Uint8Array(sealed)]);
+  const result=await deliver(url,{method:'POST',body,headers:{'Content-Type':'text/plain'}});
+  if(result!=='ok')throw Error('Save failed');
+  return winterHome+'#s'+asCode(raw);
+}
+async function openShortLink(hash){
+  if(!/^#s[A-Za-z0-9_-]{21}[AQgw]$/.test(hash))throw Error('Incomplete link');
+  const {url,key}=await envelopeKeys(fromCode(hash.slice(2)));
+  const bytes=fromCode(await deliver(url));
+  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+  const {to,from,message}=JSON.parse(new TextDecoder().decode(clear));
+  if(typeof to!=='string'||typeof from!=='string'||typeof message!=='string'||to.length>12||from.length>12||message.length>350||!message.trim())throw Error('Invalid letter');
+  return {to,from,message};
+}
+function openLegacyLink(source,defaults){
   if(source.length>1600||!/^#w1[A-Za-z0-9_-]+Z$/.test(source))throw Error('Incomplete link');
-  const bytes=atob(source.slice(3,-1).replace(/-/g,'+').replace(/_/g,'/'));
+  const bytes=fromCode(source.slice(3,-1));
   let p=0,raw='';
-  function next(){if(p>=bytes.length)throw Error('Truncated');return bytes.charCodeAt(p++)}
+  function next(){if(p>=bytes.length)throw Error('Truncated');return bytes[p++]}
   while(p<bytes.length){
     const b=next();
     if(b>171&&b!==255)throw Error('Invalid');
@@ -918,10 +959,41 @@ function getSharedLetter(){
   }
   const a=raw.charCodeAt(0),b=raw.charCodeAt(1);
   if(raw.length<2||a>12||b>12||raw.length<2+a+b||raw.length>352+a+b)throw Error('Invalid size');
-  msg={to:raw.slice(2,2+a),from:raw.slice(2+a,2+a+b)||msg.from,message:raw.slice(2+a+b)||msg.message};
+  return {to:raw.slice(2,2+a),from:raw.slice(2+a,2+a+b)||defaults.from,message:raw.slice(2+a+b)||defaults.message};
 }
-try{getSharedLetter()}catch{
-  msg={to:'',from:'',message:'편지 링크가 일부 빠졌어요. 받은 주소 전체를 다시 열어 주세요.'};
+
+let mailState='ready',requested=false;
+async function loadSealed(){
+  mailState='pending';
+  const label=$('read').querySelector('span');
+  label.textContent='편지 불러오는 중…';
+  try{
+    const letter=await openShortLink(location.hash);
+    setMessage(letter);
+    if(scene==='village')$('subtitle').textContent=forWhom('너에게')+' 쓴 편지를 트리 아래에 두었어.';
+  }catch{
+    mailState='failed';
+    label.textContent='편지 다시 불러오기';
+    if(requested)notice('링크와 인터넷 연결을 확인해 주세요.');
+    requested=false;
+    return;
+  }
+  mailState='ready';label.textContent='편지 읽어보기';
+  if(requested&&scene==='village')readLetter();
+}
+function letterReady(){
+  if(mailState==='ready')return true;
+  requested=true;
+  if(mailState==='failed')loadSealed();
+  return false;
+}
+if(location.hash.startsWith('#s')){
+  msg={to:'',from:'',message:''};
+  loadSealed();
+}else if(location.hash.startsWith('#w1')){
+  try{msg=openLegacyLink(location.hash,msg)}catch{
+    msg={to:'',from:'',message:'편지 링크가 일부 빠졌어요. 받은 주소 전체를 다시 열어 주세요.'};
+  }
 }
 window.addEventListener('hashchange',()=>location.reload());
 
